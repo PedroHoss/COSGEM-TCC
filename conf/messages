@@ -1,0 +1,20 @@
+
+# CAMPOS OBRIGATORIOS
+validation.required=Este campo é obrigatório.
+
+# TAMANHO MINIMO E MAXIMO
+validation.minSize=O campo deve ter no mínimo %2$s caracteres.
+validation.maxSize=O campo deve ter no máximo %2$s caracteres.
+
+# E-MAIL
+validation.email=Informe um endereço de e-mail válido.
+
+# VALORES NUMERICOS
+validation.min=O valor deve ser maior ou igual a %2$s.
+validation.max=O valor deve ser menor ou igual a %2$s.
+
+# OUTRAS VALIDACOES
+validation.equals=Os valores informados devem ser iguais.
+validation.future=A data deve ser futura.
+validation.past=A data deve ser anterior à data atual.
+	

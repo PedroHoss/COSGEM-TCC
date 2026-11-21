@@ -1,0 +1,96 @@
+
+package security;
+
+import controllers.Logins;
+import controllers.Solicitacoes;
+
+import models.Perfil;
+
+import play.mvc.Before;
+import play.mvc.Controller;
+
+public class Seguranca extends Controller {
+
+	@Before
+	static void auth() {
+
+		String usuarioLogado = session.get("usuarioLogado");
+
+		String perfilUsuario = session.get("perfilUsuario");
+
+		boolean usuarioValido = usuarioLogado != null && !usuarioLogado.trim().isEmpty();
+
+		boolean perfilValido = Perfil.SOLICITANTE.name().equals(perfilUsuario)
+				|| Perfil.ADMINISTRADOR.name().equals(perfilUsuario);
+
+		if (!usuarioValido || !perfilValido) {
+
+			session.clear();
+
+			flash.error("RESTRITO PARA USUÁRIOS AUTENTICADOS!");
+
+			Logins.form();
+			return;
+		}
+	}
+
+	@Before
+	static void verificarAdministrador() {
+
+		Administrador anotacaoAdministrador = getActionAnnotation(Administrador.class);
+
+		if (anotacaoAdministrador == null) {
+			return;
+		}
+
+		if (!temPerfil("ADMINISTRADOR")) {
+
+			Solicitacoes.listar(null, null, null, null, null);
+
+			return;
+		}
+	}
+
+	public static boolean temPerfil(String perfil) {
+
+		if (perfil == null) {
+			return false;
+		}
+
+		String usuarioLogado = session.get("usuarioLogado");
+
+		String perfilUsuario = session.get("perfilUsuario");
+
+		if (usuarioLogado == null || usuarioLogado.trim().isEmpty() || perfilUsuario == null) {
+
+			return false;
+		}
+
+		return perfil.equals(perfilUsuario);
+	}
+
+	public static boolean temAlgumPerfil(String... perfis) {
+
+		if (perfis == null || perfis.length == 0) {
+			return false;
+		}
+
+		String usuarioLogado = session.get("usuarioLogado");
+
+		String perfilUsuario = session.get("perfilUsuario");
+
+		if (usuarioLogado == null || usuarioLogado.trim().isEmpty() || perfilUsuario == null) {
+
+			return false;
+		}
+
+		for (String perfil : perfis) {
+
+			if (perfilUsuario.equals(perfil)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+}

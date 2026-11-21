@@ -1,0 +1,572 @@
+/* =========================================================
+   COSGEM - Identidade visual inspirada no padrão institucional
+   dos Institutos Federais: verde escuro + verde de destaque
+   + branco + fundos neutros.
+
+   SOMENTE ESTILIZAÇÃO - nenhuma funcionalidade foi alterada.
+   ========================================================= */
+
+:root {
+    --if-green-dark: #234f43;
+    --if-green: #2f6b57;
+    --if-green-light: #e6efe9;
+    --if-green-bright: #45b62a;
+    --if-green-bright-dark: #36951f;
+    --if-bg: #e8eeea;
+    --if-white: #ffffff;
+    --if-text: #26332e;
+    --if-muted: #65736d;
+    --if-border: #d8e0db;
+    --if-danger: #e53935;
+    --if-warning: #e7a72b;
+    --if-success: #3d9f42;
+    --if-shadow: 0 2px 10px rgba(31, 58, 48, .09);
+    --if-shadow-hover: 0 5px 18px rgba(31, 58, 48, .13);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--if-bg);
+    color: var(--if-text);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   BARRA SUPERIOR - verde institucional
+   ========================================================= */
+
+.navbar {
+    min-height: 70px;
+    background: var(--if-green-dark) !important;
+    border: 0 !important;
+    box-shadow: 0 2px 8px rgba(24, 55, 45, .16);
+}
+
+.navbar .container {
+    min-height: 70px;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 1.38rem;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    padding-top: .35rem;
+    padding-bottom: .35rem;
+}
+
+.navbar-brand::first-letter {
+    color: var(--if-green-bright);
+}
+
+.navbar-brand:hover {
+    color: #f3f8f5 !important;
+}
+
+.navbar .text-white {
+    color: #eaf2ed !important;
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.navbar .btn-outline-light {
+    color: #ffffff !important;
+    background: transparent !important;
+    border: 1px solid rgba(255,255,255,.55) !important;
+    border-radius: 5px;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    padding: .43rem .85rem;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.navbar .btn-outline-light:hover,
+.navbar .btn-outline-light:focus {
+    color: var(--if-green-dark) !important;
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    box-shadow: none;
+}
+
+/* =========================================================
+   CONTEÚDO / CARDS
+   ========================================================= */
+
+main.container {
+    max-width: 1180px;
+    padding-top: 30px;
+    padding-bottom: 55px;
+}
+
+.card {
+    border: 1px solid var(--if-border);
+    border-radius: 5px;
+    background: var(--if-white);
+    box-shadow: var(--if-shadow);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--if-shadow-hover);
+}
+
+.card-body {
+    padding: 30px;
+}
+
+.card-title {
+    margin-top: 0;
+    color: var(--if-green-dark);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -.02em;
+}
+
+h1.card-title {
+    margin-bottom: 0;
+}
+
+/* Linha visual discreta abaixo dos títulos */
+.card-title::after {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 3px;
+    margin-top: 9px;
+    border-radius: 2px;
+    background: var(--if-green-bright);
+}
+
+/* =========================================================
+   ALERTAS
+   ========================================================= */
+
+.alert {
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    font-size: .92rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.alert-success {
+    color: #286d31;
+    background: #edf8ee;
+    border-color: #cce5ce;
+}
+
+.alert-danger {
+    color: #a72f2d;
+    background: #fff0ef;
+    border-color: #f0cdcb;
+}
+
+.alert-info {
+    color: #315f51;
+    background: #edf5f0;
+    border-color: #cedfd5;
+}
+
+/* =========================================================
+   FORMULÁRIOS
+   ========================================================= */
+
+.form-label {
+    color: #3c4943;
+    font-size: .88rem;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    color: #28342f;
+    background-color: #ffffff;
+    border: 1px solid #cfd9d3;
+    border-radius: 4px;
+    padding: .6rem .75rem;
+    font-size: .94rem;
+    box-shadow: none;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-control::placeholder {
+    color: #9aa59f;
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: #aebdb5;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: #28342f;
+    background-color: #ffffff;
+    border-color: var(--if-green);
+    box-shadow: 0 0 0 3px rgba(47, 107, 87, .12);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background: #f1f5f2;
+    color: #68756f;
+    opacity: 1;
+}
+
+.error {
+    display: block;
+    margin-top: 6px;
+    color: var(--if-danger);
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   BOTÕES - verde padrão IF
+   ========================================================= */
+
+.btn {
+    border-radius: 5px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    padding: .6rem 1rem;
+    border-width: 1px;
+    box-shadow: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease, box-shadow .18s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    color: #ffffff;
+    background: var(--if-green);
+    border-color: var(--if-green);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    color: #ffffff;
+    background: var(--if-green-dark);
+    border-color: var(--if-green-dark);
+    box-shadow: 0 3px 10px rgba(35, 79, 67, .20);
+}
+
+.btn-secondary {
+    color: #3d4b45;
+    background: #ffffff;
+    border-color: #c6d1ca;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    color: #26352e;
+    background: #f2f6f3;
+    border-color: #aebcb4;
+}
+
+.btn-success {
+    color: #ffffff;
+    background: var(--if-green-bright-dark);
+    border-color: var(--if-green-bright-dark);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    color: #ffffff;
+    background: #2e821c;
+    border-color: #2e821c;
+}
+
+.btn-danger {
+    color: #ffffff;
+    background: var(--if-danger);
+    border-color: var(--if-danger);
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    color: #ffffff;
+    background: #c92e2b;
+    border-color: #c92e2b;
+}
+
+.btn-warning {
+    color: #604300;
+    background: #fff4d8;
+    border-color: #ead29a;
+}
+
+.btn-warning:hover,
+.btn-warning:focus {
+    color: #503800;
+    background: #ffebba;
+    border-color: #dfc174;
+}
+
+.btn-info {
+    color: var(--if-green-dark);
+    background: var(--if-green-light);
+    border-color: #c5d7cd;
+}
+
+.btn-info:hover,
+.btn-info:focus {
+    color: #ffffff;
+    background: var(--if-green);
+    border-color: var(--if-green);
+}
+
+.btn-sm {
+    border-radius: 4px;
+    padding: .38rem .62rem;
+    font-size: .75rem;
+}
+
+/* Botão principal com formato mais próximo da referência */
+.btn-primary:not(.btn-sm) {
+    border-radius: 22px;
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+}
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+body:has(form[action*="Logins.logar"]) main.container {
+    max-width: 520px;
+    padding-top: 64px;
+}
+
+body:has(form[action*="Logins.logar"]) .card {
+    border-radius: 5px;
+    box-shadow: 0 3px 16px rgba(31, 58, 48, .12);
+}
+
+body:has(form[action*="Logins.logar"]) .card-body {
+    padding: 38px 40px 40px;
+}
+
+body:has(form[action*="Logins.logar"]) .card-title {
+    color: var(--if-green-dark);
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+body:has(form[action*="Logins.logar"]) .btn-primary {
+    min-height: 46px;
+    border-radius: 23px;
+    background: var(--if-green-bright);
+    border-color: var(--if-green-bright);
+}
+
+body:has(form[action*="Logins.logar"]) .btn-primary:hover,
+body:has(form[action*="Logins.logar"]) .btn-primary:focus {
+    background: var(--if-green-bright-dark);
+    border-color: var(--if-green-bright-dark);
+}
+
+/* =========================================================
+   LISTAGEM
+   ========================================================= */
+
+.table-responsive {
+    border: 1px solid var(--if-border);
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th {
+    color: #5d6a64;
+    background: #f1f5f2;
+    border-bottom: 2px solid #cfdad4;
+    font-size: .73rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    padding: 13px 14px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    color: #3f4c46;
+    background: #ffffff;
+    border-color: #e5ebe7;
+    padding: 14px;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: #f3f8f5;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-accent-bg: #fbfcfb;
+}
+
+.input-group .form-control {
+    min-height: 46px;
+}
+
+.input-group .btn {
+    min-width: 112px;
+}
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.badge {
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+    padding: .45rem .7rem;
+}
+
+.badge.bg-primary {
+    background: #e6f1eb !important;
+    color: #2d7259 !important;
+}
+
+.badge.bg-warning {
+    background: #fff3d5 !important;
+    color: #89610a !important;
+}
+
+.badge.bg-success {
+    background: #e8f6e9 !important;
+    color: #2f7835 !important;
+}
+
+.badge.bg-danger {
+    background: #fff0ef !important;
+    color: #b63230 !important;
+}
+
+/* =========================================================
+   DETALHES
+   ========================================================= */
+
+.card .form-control:not(input):not(textarea):not(select) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    background: #f7f9f8;
+    color: #3f4c46;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+    .navbar,
+    .navbar .container {
+        min-height: 60px;
+    }
+
+    .navbar .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    main.container {
+        padding: 18px 12px 35px;
+    }
+
+    .card-body {
+        padding: 22px 17px;
+    }
+
+    .card-title {
+        font-size: 1.18rem;
+    }
+
+    .d-flex.justify-content-between.align-items-center.mb-4 {
+        align-items: flex-start !important;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .d-flex.justify-content-between.align-items-center.mb-4 .btn {
+        width: 100%;
+    }
+
+    .input-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .input-group .form-control,
+    .input-group .btn {
+        width: 100%;
+        border-radius: 6px !important;
+    }
+
+    .table {
+        min-width: 820px;
+    }
+
+    .d-flex.gap-2 {
+        flex-direction: column;
+    }
+
+    .d-flex.gap-2 .btn {
+        width: 100%;
+    }
+
+    body:has(form[action*="Logins.logar"]) main.container {
+        padding-top: 34px;
+    }
+
+    body:has(form[action*="Logins.logar"]) .card-body {
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

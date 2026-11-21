@@ -1,0 +1,363 @@
+#{extends 'main.html' /}
+#{set title:'Detalhes da Solicitação - COSGEM' /}
+
+<div class="card">
+
+	<div class="card-body">
+
+		<div class="d-flex justify-content-between align-items-center mb-4">
+
+			<h1 class="card-title mb-0">
+				DETALHES DA SOLICITAÇÃO
+			</h1>
+
+			<a href="@{Solicitacoes.listar}" class="btn btn-secondary">
+				VOLTAR
+			</a>
+
+		</div>
+
+
+		<div class="mb-3">
+
+			<strong>PROTOCOLO:</strong>
+
+			#{if solicitacao.protocolo}
+			<span class="badge bg-dark ms-2">
+				${solicitacao.protocolo}
+			</span>
+			#{/if}
+			#{else}
+			<span class="text-muted ms-2">
+				NÃO GERADO
+			</span>
+			#{/else}
+
+		</div>
+
+
+		<div class="mb-3">
+			<strong>SOLICITANTE:</strong>
+			${solicitacao.solicitante}
+		</div>
+
+
+		<div class="mb-3">
+			<strong>LOCAL:</strong>
+			${solicitacao.local}
+		</div>
+
+
+		<div class="mb-3">
+			<strong>TIPO DE SERVIÇO:</strong>
+			${solicitacao.tipoServico.nome}
+		</div>
+
+
+		<div class="mb-3">
+			<strong>DESCRIÇÃO:</strong>
+			${solicitacao.descricao}
+		</div>
+
+
+		<div class="mb-3">
+
+			<strong>STATUS:</strong>
+
+			#{if solicitacao.status == models.Status.ABERTA}
+			<span class="badge bg-primary">
+				ABERTA
+			</span>
+			#{/if}
+
+			#{elseif solicitacao.status == models.Status.EM_ANDAMENTO}
+			<span class="badge bg-warning text-dark">
+				EM ANDAMENTO
+			</span>
+			#{/elseif}
+
+			#{elseif solicitacao.status == models.Status.FINALIZADA}
+			<span class="badge bg-success">
+				FINALIZADA
+			</span>
+			#{/elseif}
+
+			#{elseif solicitacao.status == models.Status.CANCELADA}
+			<span class="badge bg-danger">
+				CANCELADA
+			</span>
+			#{/elseif}
+
+		</div>
+
+
+		<div class="mb-3">
+
+			<strong>PRIORIDADE:</strong>
+
+			#{if solicitacao.prioridade == models.Prioridade.BAIXA}
+			<span class="badge bg-success">
+				BAIXA
+			</span>
+			#{/if}
+
+			#{elseif solicitacao.prioridade == models.Prioridade.MEDIA}
+			<span class="badge bg-info text-dark">
+				MÉDIA
+			</span>
+			#{/elseif}
+
+			#{elseif solicitacao.prioridade == models.Prioridade.ALTA}
+			<span class="badge bg-warning text-dark">
+				ALTA
+			</span>
+			#{/elseif}
+
+			#{elseif solicitacao.prioridade == models.Prioridade.URGENTE}
+			<span class="badge bg-danger">
+				URGENTE
+			</span>
+			#{/elseif}
+
+			#{else}
+			<span class="badge bg-secondary">
+				NÃO DEFINIDA
+			</span>
+			#{/else}
+
+		</div>
+
+
+		<div class="mb-3">
+
+			<strong>PRAZO ESTIMADO DE CONCLUSÃO:</strong>
+
+			#{if solicitacao.prazoEstimado}
+
+			<span class="ms-2">
+				${solicitacao.prazoEstimado.format('dd/MM/yyyy')}
+			</span>
+
+			#{if solicitacao.status != models.Status.FINALIZADA
+			&& solicitacao.status != models.Status.CANCELADA
+			&& solicitacao.prazoEstimado.format('yyyyMMdd').compareTo(new
+			java.text.SimpleDateFormat('yyyyMMdd').format(new java.util.Date())) < 0} <span
+				class="badge bg-danger ms-2">
+				ATRASADO
+				</span>
+
+				#{/if}
+
+				#{elseif solicitacao.status == models.Status.FINALIZADA}
+
+				<span class="badge bg-success ms-2">
+					FINALIZADA
+				</span>
+
+				#{/elseif}
+
+				#{elseif solicitacao.status == models.Status.CANCELADA}
+
+				<span class="badge bg-secondary ms-2">
+					CANCELADA
+				</span>
+
+				#{/elseif}
+
+				#{else}
+
+				<span class="badge bg-success ms-2">
+					DENTRO DO PRAZO
+				</span>
+
+				#{/else}
+
+				#{/if}
+
+				#{else}
+				<span class="text-muted ms-2">
+					NÃO DEFINIDO
+				</span>
+				#{/else}
+
+		</div>
+
+
+		#{if session['perfilUsuario'] == 'ADMINISTRADOR'
+		&& solicitacao.status != models.Status.FINALIZADA
+		&& solicitacao.status != models.Status.CANCELADA}
+
+		<div class="mb-3">
+
+			<a href="@{Solicitacoes.definirPrazo(solicitacao.id)}" class="btn btn-sm btn-outline-primary">
+
+				#{if solicitacao.prazoEstimado}
+				ALTERAR PRAZO
+				#{/if}
+				#{else}
+				DEFINIR PRAZO
+				#{/else}
+
+			</a>
+
+		</div>
+
+		#{/if}
+
+
+		#{if solicitacao.status == models.Status.FINALIZADA}
+
+		<hr>
+
+		<h4 class="mb-3">
+			DETALHES DA CONCLUSÃO
+		</h4>
+
+		<div class="card border-success mb-4">
+
+			<div class="card-body">
+
+				<div class="mb-3">
+
+					<strong>SERVIÇO REALIZADO:</strong>
+
+					#{if solicitacao.servicoRealizado}
+					<p class="mt-2 mb-0">
+						${solicitacao.servicoRealizado}
+					</p>
+					#{/if}
+					#{else}
+					<p class="text-muted mt-2 mb-0">
+						NÃO INFORMADO
+					</p>
+					#{/else}
+
+				</div>
+
+				<div class="mb-3">
+
+					<strong>OBSERVAÇÕES ADICIONAIS:</strong>
+
+					#{if solicitacao.observacoesConclusao}
+					<p class="mt-2 mb-0">
+						${solicitacao.observacoesConclusao}
+					</p>
+					#{/if}
+					#{else}
+					<p class="text-muted mt-2 mb-0">
+						NENHUMA OBSERVAÇÃO REGISTRADA.
+					</p>
+					#{/else}
+
+				</div>
+
+				<div class="mb-0">
+
+					<strong>DATA E HORA DA CONCLUSÃO:</strong>
+
+					#{if solicitacao.dataConclusao}
+					<span class="ms-2">
+						${solicitacao.dataConclusao.format('dd/MM/yyyy HH:mm')}
+					</span>
+					#{/if}
+					#{else}
+					<span class="text-muted ms-2">
+						NÃO INFORMADA
+					</span>
+					#{/else}
+
+				</div>
+
+			</div>
+
+		</div>
+
+		#{/if}
+
+		<hr>
+
+
+		<h4 class="mb-3">
+			LINHA DO TEMPO
+		</h4>
+
+		#{if linhaDoTempo}
+
+		<div class="table-responsive">
+
+			<table class="table table-striped table-hover align-middle">
+
+				<thead>
+					<tr>
+						<th>Data e Hora</th>
+						<th>Evento</th>
+						<th>Status Anterior</th>
+						<th>Novo Status</th>
+						<th>Responsável</th>
+					</tr>
+				</thead>
+
+				<tbody>
+
+					#{list items:linhaDoTempo, as:'evento'}
+
+					<tr>
+
+						<td>
+							${evento.dataHora?.format('dd/MM/yyyy HH:mm')}
+						</td>
+
+						<td>
+							${evento.evento}
+						</td>
+
+						<td>
+							#{if evento.statusAnterior}
+							${evento.statusAnterior}
+							#{/if}
+							#{else}
+							-
+							#{/else}
+						</td>
+
+						<td>
+							#{if evento.statusNovo}
+							${evento.statusNovo}
+							#{/if}
+							#{else}
+							-
+							#{/else}
+						</td>
+
+						<td>
+							#{if evento.responsavel}
+							${evento.responsavel}
+							#{/if}
+							#{else}
+							NÃO INFORMADO
+							#{/else}
+						</td>
+
+					</tr>
+
+					#{/list}
+
+				</tbody>
+
+			</table>
+
+		</div>
+
+		#{/if}
+
+		#{else}
+
+		<div class="alert alert-info">
+			NENHUM EVENTO REGISTRADO.
+		</div>
+
+		#{/else}
+
+	</div>
+
+</div>

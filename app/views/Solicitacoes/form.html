@@ -1,0 +1,132 @@
+#{extends 'main.html' /}
+
+#{if solicitacao.id}
+#{set title:'Editar Solicitação - COSGEM' /}
+#{/if}
+#{else}
+#{set title:'Nova Solicitação - COSGEM' /}
+#{/else}
+
+<div class="card">
+	<div class="card-body">
+
+		#{if solicitacao.id}
+		<h1 class="card-title mb-4">
+			EDITAR SOLICITAÇÃO
+		</h1>
+		#{/if}
+		#{else}
+		<h1 class="card-title mb-4">
+			NOVA SOLICITAÇÃO
+		</h1>
+		#{/else}
+
+		#{ifErrors}
+		<div class="alert alert-danger">
+			<strong>VERIFIQUE OS DADOS INFORMADOS.</strong>
+		</div>
+		#{/ifErrors}
+
+		<form action="@{Solicitacoes.salvar}" method="post">
+
+			<input type="hidden" name="solicitacao.id" value="${solicitacao.id}">
+
+			<div class="mb-3">
+				<label for="solicitante" class="form-label">
+					Solicitante:
+				</label>
+				<input type="text" id="solicitante" name="solicitacao.solicitante" value="${solicitacao.solicitante}"
+					class="form-control" placeholder="Digite o nome do solicitante">
+				#{error 'solicitacao.solicitante' /}
+			</div>
+
+			<div class="mb-3">
+				<label for="local" class="form-label">
+					Local:
+				</label>
+				<input type="text" id="local" name="solicitacao.local" value="${solicitacao.local}" class="form-control"
+					placeholder="Informe o local da solicitação">
+				#{error 'solicitacao.local' /}
+			</div>
+
+			<div class="mb-3">
+				<label for="descricao" class="form-label">
+					Descrição:
+				</label>
+				<textarea id="descricao" name="solicitacao.descricao" class="form-control" rows="5"
+					placeholder="Descreva o problema ou serviço solicitado">${solicitacao.descricao}</textarea>
+				#{error 'solicitacao.descricao' /}
+			</div>
+
+			<div class="mb-3">
+				<label for="tipoServico" class="form-label">
+					Tipo de Serviço:
+				</label>
+				<select id="tipoServico" name="solicitacao.tipoServico.id" class="form-select">
+					<option value="">
+						Selecione o tipo de serviço
+					</option>
+
+					#{list items:tiposServicos, as:'tipo'}
+					<option value="${tipo.id}" #{if solicitacao.tipoServico?.id==tipo.id} selected #{/if}>
+						${tipo.nome}
+					</option>
+					#{/list}
+				</select>
+				#{error 'solicitacao.tipoServico' /}
+			</div>
+
+
+			<div class="mb-3">
+				<label for="prioridade" class="form-label">
+					Prioridade:
+				</label>
+
+				<select id="prioridade" name="solicitacao.prioridade" class="form-select">
+					<option value="BAIXA" #{if solicitacao.prioridade?.name()=='BAIXA' } selected #{/if}>
+						Baixa
+					</option>
+
+					<option value="MEDIA" #{if solicitacao.prioridade==null || solicitacao.prioridade.name()=='MEDIA' }
+						selected #{/if}>
+						Média
+					</option>
+
+					<option value="ALTA" #{if solicitacao.prioridade?.name()=='ALTA' } selected #{/if}>
+						Alta
+					</option>
+
+					<option value="URGENTE" #{if solicitacao.prioridade?.name()=='URGENTE' } selected #{/if}>
+						Urgente
+					</option>
+				</select>
+			</div>
+
+
+			#{if solicitacao.id}
+			<div class="mb-3">
+				<label class="form-label">
+					Status:
+				</label>
+				<input type="text" value="${solicitacao.status}" class="form-control" disabled>
+			</div>
+			#{/if}
+
+			<div class="d-flex gap-2">
+				<button type="submit" class="btn btn-primary">
+					#{if solicitacao.id}
+					SALVAR ALTERAÇÕES
+					#{/if}
+					#{else}
+					CADASTRAR SOLICITAÇÃO
+					#{/else}
+				</button>
+
+				<a href="@{Solicitacoes.listar}" class="btn btn-secondary">
+					CANCELAR
+				</a>
+			</div>
+
+		</form>
+	</div>
+</div>
