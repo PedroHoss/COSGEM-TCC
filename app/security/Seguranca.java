@@ -5,92 +5,116 @@ import controllers.Logins;
 import controllers.Solicitacoes;
 
 import models.Perfil;
+import models.Pessoa;
+import models.StatusPessoa;
 
 import play.mvc.Before;
 import play.mvc.Controller;
 
 public class Seguranca extends Controller {
 
-	@Before
-	static void auth() {
+    @Before
+    static void auth() {
 
-		String usuarioLogado = session.get("usuarioLogado");
+        String usuarioLogado = session.get("usuarioLogado");
 
-		String perfilUsuario = session.get("perfilUsuario");
+        String perfilUsuario = session.get("perfilUsuario");
 
-		boolean usuarioValido = usuarioLogado != null && !usuarioLogado.trim().isEmpty();
+        boolean usuarioValido =
+            usuarioLogado != null
+            && !usuarioLogado.trim().isEmpty();
 
-		boolean perfilValido = Perfil.SOLICITANTE.name().equals(perfilUsuario)
-				|| Perfil.ADMINISTRADOR.name().equals(perfilUsuario);
+        boolean perfilValido =
+            Perfil.SOLICITANTE.name().equals(perfilUsuario)
+            || Perfil.ADMINISTRADOR.name().equals(perfilUsuario);
 
-		if (!usuarioValido || !perfilValido) {
+        Pessoa pessoa = usuarioValido
+            ? Pessoa.find("matricula", usuarioLogado).first()
+            : null;
 
-			session.clear();
+        if (!usuarioValido || !perfilValido
+                || pessoa == null
+                || pessoa.status != StatusPessoa.ATIVO
+                || pessoa.perfil == null
+                || !pessoa.perfil.name().equals(perfilUsuario)) {
 
-			flash.error("RESTRITO PARA USUÁRIOS AUTENTICADOS!");
+            session.clear();
 
-			Logins.form();
-			return;
-		}
-	}
+            flash.error(
+                "RESTRITO PARA USUÁRIOS AUTENTICADOS!"
+            );
 
-	@Before
-	static void verificarAdministrador() {
+            Logins.form();
+            return;
+        }
+    }
 
-		Administrador anotacaoAdministrador = getActionAnnotation(Administrador.class);
+    @Before
+    static void verificarAdministrador() {
 
-		if (anotacaoAdministrador == null) {
-			return;
-		}
+        Administrador anotacaoAdministrador =
+            getActionAnnotation(Administrador.class);
 
-		if (!temPerfil("ADMINISTRADOR")) {
+        if (anotacaoAdministrador == null) {
 
-			Solicitacoes.listar(null, null, null, null, null);
+            return;
+        }
 
-			return;
-		}
-	}
+        if (!temPerfil("ADMINISTRADOR")) {
 
-	public static boolean temPerfil(String perfil) {
+            Solicitacoes.listar(null, null, null, null, null);
 
-		if (perfil == null) {
-			return false;
-		}
+            return;
+        }
+    }
 
-		String usuarioLogado = session.get("usuarioLogado");
+    public static boolean temPerfil(String perfil) {
 
-		String perfilUsuario = session.get("perfilUsuario");
+        if (perfil == null) {
 
-		if (usuarioLogado == null || usuarioLogado.trim().isEmpty() || perfilUsuario == null) {
+            return false;
+        }
 
-			return false;
-		}
+        String usuarioLogado = session.get("usuarioLogado");
 
-		return perfil.equals(perfilUsuario);
-	}
+        String perfilUsuario = session.get("perfilUsuario");
 
-	public static boolean temAlgumPerfil(String... perfis) {
+        if (usuarioLogado == null
+                || usuarioLogado.trim().isEmpty()
+                || perfilUsuario == null) {
 
-		if (perfis == null || perfis.length == 0) {
-			return false;
-		}
+            return false;
+        }
 
-		String usuarioLogado = session.get("usuarioLogado");
+        return perfil.equals(perfilUsuario);
+    }
 
-		String perfilUsuario = session.get("perfilUsuario");
+    public static boolean temAlgumPerfil(String... perfis) {
 
-		if (usuarioLogado == null || usuarioLogado.trim().isEmpty() || perfilUsuario == null) {
+        if (perfis == null || perfis.length == 0) {
 
-			return false;
-		}
+            return false;
+        }
 
-		for (String perfil : perfis) {
+        String usuarioLogado = session.get("usuarioLogado");
 
-			if (perfilUsuario.equals(perfil)) {
-				return true;
-			}
-		}
+        String perfilUsuario = session.get("perfilUsuario");
 
-		return false;
-	}
+        if (usuarioLogado == null
+                || usuarioLogado.trim().isEmpty()
+                || perfilUsuario == null) {
+
+            return false;
+        }
+
+        for (String perfil : perfis) {
+
+            if (perfilUsuario.equals(perfil)) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

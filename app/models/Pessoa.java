@@ -1,77 +1,67 @@
 
 package models;
 
-import java.util.Locale;
+import javax.persistence.*;
 
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-
-import play.data.validation.Email;
-import play.data.validation.MaxSize;
 import play.data.validation.Required;
 import play.db.jpa.Model;
+import utils.Senhas;
 
 @Entity
 public class Pessoa extends Model {
 
-	@Required
-	@Email
-	@MaxSize(255)
-	public String email;
+    @Required
+    @Column(nullable = false, unique = true, length = 14)
+    public String matricula;
 
-	@Required
-	public String senha;
+    public String nome;
 
-	@Required
-	@Enumerated(EnumType.STRING)
-	public Perfil perfil;
+    public String curso;
 
-	@Required
-	@Enumerated(EnumType.STRING)
-	public StatusPessoa status;
+    public String cep;
 
-	public Pessoa() {
+    public String cidade;
 
-		this.status = StatusPessoa.ATIVO;
+    public String uf;
 
-		this.perfil = Perfil.SOLICITANTE;
-	}
+    @Required
+    public String senha;
 
-	public static boolean existeUsuario(String email, String senha) {
+    @Required
+    @Enumerated(EnumType.STRING)
+    public Perfil perfil = Perfil.SOLICITANTE;
 
-		Pessoa pessoa = buscarUsuario(email, senha);
+    @Required
+    @Enumerated(EnumType.STRING)
+    public StatusPessoa status = StatusPessoa.ATIVO;
 
-		return pessoa != null;
-	}
+    public static boolean existeUsuario(String matricula, String senha) {
 
-	public static Pessoa buscarUsuario(String email, String senha) {
+        return buscarUsuario(matricula, senha) != null;
+    }
 
-		if (email == null || senha == null) {
+    public static Pessoa buscarUsuario(String matricula, String senha) {
 
-			return null;
-		}
+        if (matricula == null || senha == null) {
+            return null;
+        }
 
-		String emailNormalizado = email.trim().toLowerCase(Locale.ROOT);
+        Pessoa pessoa = Pessoa.find(
+            "matricula = ?1 and status = ?2",
+            matricula.trim(),
+            StatusPessoa.ATIVO
+        ).first();
 
-		if (emailNormalizado.isEmpty() || senha.trim().isEmpty()) {
+        if (pessoa == null || !Senhas.verificar(senha, pessoa.senha)) {
+            return null;
+        }
 
-			return null;
-		}
+        if (pessoa.perfil == Perfil.ADMINISTRADOR ||
+            pessoa.perfil == Perfil.SOLICITANTE) {
 
-		Pessoa pessoa = Pessoa
-				.find("lower(email) = ?1 and senha = ?2 and status = ?3", emailNormalizado, senha, StatusPessoa.ATIVO)
-				.first();
+            return pessoa;
+        }
 
-		if (pessoa == null) {
-			return null;
-		}
-
-		if (pessoa.perfil != Perfil.SOLICITANTE && pessoa.perfil != Perfil.ADMINISTRADOR) {
-
-			return null;
-		}
-
-		return pessoa;
-	}
+        return null;
+    }
 }

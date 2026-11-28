@@ -1,19 +1,26 @@
 
 # Routes
-# This file defines all application routes (Higher priority routes first)
 # ~~~~
 
-# Home page
-GET     /                                       Application.index
+# Página inicial
+GET     /                         Application.index
 
-# Ignore favicon requests
-GET     /favicon.ico                            404
+# Favicon
+GET     /favicon.ico              404
 
 # Pesquisa AJAX de solicitações
-GET     /solicitacoes/buscarAjax                Solicitacoes.buscarAjax
+GET     /solicitacoes/buscarAjax   Solicitacoes.buscarAjax
 
-# Map static resources from the /app/public folder to the /public path
-GET     /public/                                staticDir:public
+# Recursos estáticos
+GET     /public/                  staticDir:public
 
-# Catch all
-*       /{controller}/{action}                  {controller}.{action}
+# Login
+GET     /login                    Logins.form
+POST    /login                    Logins.logar
+
+# Cadastro de alunos
+GET     /cadastro                 Cadastros.form
+POST    /cadastro                 Cadastros.salvar
+
+# Demais rotas
+*       /{controller}/{action}    {controller}.{action}

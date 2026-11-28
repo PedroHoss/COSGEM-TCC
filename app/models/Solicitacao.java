@@ -22,124 +22,155 @@ import play.db.jpa.Model;
 @Entity
 public class Solicitacao extends Model {
 
-	@Required
-	@MinSize(3)
-	@MaxSize(150)
-	public String solicitante;
+    @Required
+    @MinSize(3)
+    @MaxSize(150)
+    public String solicitante;
 
-	@Required
-	@MinSize(3)
-	@MaxSize(200)
-	public String local;
+    @Column(length = 14)
+    public String matriculaSolicitante;
 
-	@Required
-	@MinSize(5)
-	@MaxSize(5000)
-	public String descricao;
+    @Required
+    @MinSize(3)
+    @MaxSize(200)
+    public String local;
 
-	@Required
-	@ManyToOne
-	public TipoServico tipoServico;
+    @Required
+    @MinSize(5)
+    @MaxSize(5000)
+    @Column(length = 5000)
+    public String descricao;
 
-	@Enumerated(EnumType.STRING)
-	public Status status;
+    @Required
+    @ManyToOne
+    public TipoServico tipoServico;
 
-	@Enumerated(EnumType.STRING)
-	public Prioridade prioridade;
+    @Enumerated(EnumType.STRING)
+    public Status status;
 
-	@Column(unique = true)
-	public String protocolo;
+    @Enumerated(EnumType.STRING)
+    public Prioridade prioridade;
 
-	@Temporal(TemporalType.DATE)
-	public Date prazoEstimado;
+    @Column(unique = true)
+    public String protocolo;
 
-	@Column(length = 5000)
-	public String servicoRealizado;
+    @Temporal(TemporalType.DATE)
+    public Date prazoEstimado;
 
-	@Column(length = 5000)
-	public String observacoesConclusao;
+    @Column(length = 5000)
+    public String servicoRealizado;
 
-	@Temporal(TemporalType.TIMESTAMP)
-	public Date dataConclusao;
+    @Column(length = 5000)
+    public String observacoesConclusao;
 
-	public Solicitacao() {
-		this.status = Status.ABERTA;
-		this.prioridade = Prioridade.MEDIA;
-	}
+    @Temporal(TemporalType.TIMESTAMP)
+    public Date dataConclusao;
 
-	@Transient
-	public long getDiasRestantes() {
+    public Solicitacao() {
 
-		if (prazoEstimado == null) {
-			return 0;
-		}
+        this.status = Status.ABERTA;
 
-		Calendar hoje = Calendar.getInstance();
+        this.prioridade = Prioridade.MEDIA;
+    }
 
-		Calendar prazo = Calendar.getInstance();
-		prazo.setTime(prazoEstimado);
+    @Transient
+    public long getDiasRestantes() {
 
-		Calendar dataHoje = Calendar.getInstance();
-		dataHoje.clear();
+        if (prazoEstimado == null) {
 
-		dataHoje.set(hoje.get(Calendar.YEAR), hoje.get(Calendar.MONTH), hoje.get(Calendar.DAY_OF_MONTH), 12, 0, 0);
+            return 0;
+        }
 
-		Calendar dataPrazo = Calendar.getInstance();
-		dataPrazo.clear();
+        Calendar hoje = Calendar.getInstance();
 
-		dataPrazo.set(prazo.get(Calendar.YEAR), prazo.get(Calendar.MONTH), prazo.get(Calendar.DAY_OF_MONTH), 12, 0, 0);
+        Calendar prazo = Calendar.getInstance();
 
-		long diferenca = dataPrazo.getTimeInMillis() - dataHoje.getTimeInMillis();
+        prazo.setTime(prazoEstimado);
 
-		return TimeUnit.MILLISECONDS.toDays(diferenca);
-	}
+        Calendar dataHoje = Calendar.getInstance();
 
-	@Transient
-	public long getDiasAtraso() {
+        dataHoje.clear();
 
-		if (prazoEstimado == null || status == Status.FINALIZADA || status == Status.CANCELADA) {
+        dataHoje.set(
+            hoje.get(Calendar.YEAR),
+            hoje.get(Calendar.MONTH),
+            hoje.get(Calendar.DAY_OF_MONTH),
+            12, 0, 0
+        );
 
-			return 0;
-		}
+        Calendar dataPrazo = Calendar.getInstance();
 
-		long diasRestantes = getDiasRestantes();
+        dataPrazo.clear();
 
-		if (diasRestantes < 0) {
-			return -diasRestantes;
-		}
+        dataPrazo.set(
+            prazo.get(Calendar.YEAR),
+            prazo.get(Calendar.MONTH),
+            prazo.get(Calendar.DAY_OF_MONTH),
+            12, 0, 0
+        );
 
-		return 0;
-	}
+        long diferenca =
+            dataPrazo.getTimeInMillis()
+            - dataHoje.getTimeInMillis();
 
-	@Transient
-	public String getSituacaoPrazo() {
+        return TimeUnit.MILLISECONDS.toDays(diferenca);
+    }
 
-		if (status == Status.FINALIZADA) {
-			return "FINALIZADA";
-		}
+    @Transient
+    public long getDiasAtraso() {
 
-		if (status == Status.CANCELADA) {
-			return "CANCELADA";
-		}
+        if (prazoEstimado == null
+                || status == Status.FINALIZADA
+                || status == Status.CANCELADA) {
 
-		if (prazoEstimado == null) {
-			return "NÃO DEFINIDO";
-		}
+            return 0;
+        }
 
-		long diasRestantes = getDiasRestantes();
+        long diasRestantes = getDiasRestantes();
 
-		if (diasRestantes < 0) {
-			return "ATRASADO";
-		}
+        if (diasRestantes < 0) {
 
-		if (diasRestantes == 0) {
-			return "VENCE HOJE";
-		}
+            return -diasRestantes;
+        }
 
-		if (diasRestantes == 1) {
-			return "VENCE AMANHÃ";
-		}
+        return 0;
+    }
 
-		return "DENTRO DO PRAZO";
-	}
+    @Transient
+    public String getSituacaoPrazo() {
+
+        if (status == Status.FINALIZADA) {
+
+            return "FINALIZADA";
+        }
+
+        if (status == Status.CANCELADA) {
+
+            return "CANCELADA";
+        }
+
+        if (prazoEstimado == null) {
+
+            return "NÃO DEFINIDO";
+        }
+
+        long diasRestantes = getDiasRestantes();
+
+        if (diasRestantes < 0) {
+
+            return "ATRASADO";
+        }
+
+        if (diasRestantes == 0) {
+
+            return "VENCE HOJE";
+        }
+
+        if (diasRestantes == 1) {
+
+            return "VENCE AMANHÃ";
+        }
+
+        return "DENTRO DO PRAZO";
+    }
 }

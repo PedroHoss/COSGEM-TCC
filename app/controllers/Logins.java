@@ -9,72 +9,90 @@ import play.mvc.Controller;
 
 public class Logins extends Controller {
 
-	public static void form() {
+    public static void form() {
 
-		render();
-	}
+        render();
+    }
 
-	public static void logar(String email, String senha) {
+    public static void logar(String matricula, String senha) {
 
-		if (email == null || email.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
+        if (!"POST".equals(request.method)) {
 
-			flash.error("E-MAIL OU SENHA INVÁLIDOS. TENTE NOVAMENTE!");
+            forbidden();
+        }
 
-			form();
-			return;
-		}
+        checkAuthenticity();
 
-		email = email.trim();
+        if (matricula == null || matricula.trim().isEmpty()
+                || senha == null || senha.trim().isEmpty()) {
 
-		Pessoa pessoa = Pessoa.buscarUsuario(email, senha);
+            flash.error(
+                "MATRÍCULA OU SENHA INVÁLIDOS. TENTE NOVAMENTE!"
+            );
 
-		if (pessoa == null) {
+            form();
+            return;
+        }
 
-			flash.error("E-MAIL OU SENHA INVÁLIDOS. TENTE NOVAMENTE!");
+        matricula = matricula.trim();
 
-			form();
-			return;
-		}
+        Pessoa pessoa = Pessoa.buscarUsuario(matricula, senha);
 
-		if (pessoa.status != StatusPessoa.ATIVO) {
+        if (pessoa == null) {
 
-			session.clear();
+            flash.error(
+                "MATRÍCULA OU SENHA INVÁLIDOS. TENTE NOVAMENTE!"
+            );
 
-			flash.error("E-MAIL OU SENHA INVÁLIDOS. TENTE NOVAMENTE!");
+            form();
+            return;
+        }
 
-			form();
-			return;
-		}
+        if (pessoa.status != StatusPessoa.ATIVO) {
 
-		boolean perfilValido = pessoa.perfil == Perfil.SOLICITANTE || pessoa.perfil == Perfil.ADMINISTRADOR;
+            session.clear();
 
-		if (!perfilValido) {
+            flash.error("USUÁRIO INATIVO!");
 
-			session.clear();
+            form();
+            return;
+        }
 
-			flash.error("NÃO FOI POSSÍVEL AUTENTICAR O USUÁRIO!");
+        boolean perfilValido =
+            pessoa.perfil == Perfil.SOLICITANTE
+            || pessoa.perfil == Perfil.ADMINISTRADOR;
 
-			form();
-			return;
-		}
+        if (!perfilValido) {
 
-		session.clear();
+            session.clear();
 
-		session.put("usuarioLogado", pessoa.email);
+            flash.error(
+                "NÃO FOI POSSÍVEL AUTENTICAR O USUÁRIO!"
+            );
 
-		session.put("perfilUsuario", pessoa.perfil.name());
+            form();
+            return;
+        }
 
-		flash.success("LOGIN REALIZADO COM SUCESSO!");
+        session.clear();
 
-		Solicitacoes.listar(null, null, null, null, null);
-	}
+        session.put("usuarioLogado", pessoa.matricula);
 
-	public static void sair() {
+        session.put("perfilUsuario", pessoa.perfil.name());
 
-		session.clear();
+        session.put("nomeUsuario", pessoa.nome);
 
-		flash.success("SESSÃO ENCERRADA COM SUCESSO!");
+        flash.success("LOGIN REALIZADO COM SUCESSO!");
 
-		form();
-	}
+        Solicitacoes.listar(null, null, null, null, null);
+    }
+
+    public static void sair() {
+
+        session.clear();
+
+        flash.success("SESSÃO ENCERRADA COM SUCESSO!");
+
+        form();
+    }
 }

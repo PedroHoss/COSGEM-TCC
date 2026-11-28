@@ -38,7 +38,16 @@
                 <div class="d-flex align-items-center">
 
                     <span class="text-white me-3">
+
+                        #{if session['perfilUsuario'] == 'SOLICITANTE'
+                            && session['nomeUsuario']}
+
+                            ${session['nomeUsuario'].toUpperCase()} |
+
+                        #{/if}
+
                         ${session['perfilUsuario']}
+
                     </span>
 
                     <a

@@ -4,60 +4,85 @@
 
 <div class="row justify-content-center">
 
-	<div class="col-md-5">
+    <div class="col-md-5">
 
-		<div class="card">
+        <div class="card">
 
-			<div class="card-body">
+            <div class="card-body">
 
-				<h1 class="card-title text-center mb-4">
-					LOGIN
-				</h1>
+                <h1 class="card-title text-center mb-4">
+                    LOGIN
+                </h1>
 
-				<form action="@{Logins.logar}" method="post">
+                <form action="@{Logins.logar}" method="post">
 
+                    #{authenticityToken /}
 
+                    <div class="mb-3">
 
-					<div class="mb-3">
+                        <label for="matricula" class="form-label">
+                            Matrícula:
+                        </label>
 
-						<label for="email" class="form-label">
-							E-mail:
-						</label>
+                        <input
+                            type="text"
+                            id="matricula"
+                            name="matricula"
+                            class="form-control"
+                            placeholder="Digite sua matrícula"
+                            inputmode="numeric"
+                            maxlength="14"
+                            autocomplete="username"
+                            required
+                        >
 
-						<input type="text" id="email" name="email" class="form-control" placeholder="Digite seu e-mail">
+                    </div>
 
-					</div>
+                    <div class="mb-3">
 
+                        <label for="senha" class="form-label">
+                            Senha:
+                        </label>
 
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            class="form-control"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
 
+                    </div>
 
-					<div class="mb-3">
+                    <div class="d-grid">
 
-						<label for="senha" class="form-label">
-							Senha:
-						</label>
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            ENTRAR
+                        </button>
 
-						<input type="password" id="senha" name="senha" class="form-control"
-							placeholder="Digite sua senha">
+                    </div>
 
-					</div>
+                </form>
 
+                <p class="text-center mt-3 mb-0">
 
+                    Ainda não possui cadastro?
 
-					<div class="d-grid">
+                    <a href="@{Cadastros.form}">
+                        Cadastre-se
+                    </a>
 
-						<button type="submit" class="btn btn-primary">
-							ENTRAR
-						</button>
+                </p>
 
-					</div>
+            </div>
 
-				</form>
+        </div>
 
-			</div>
-
-		</div>
-
-	</div>
+    </div>
 
 </div>
